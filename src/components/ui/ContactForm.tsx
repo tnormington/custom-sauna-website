@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, useState, type FormEvent, type HTMLAttributes } from 'react';
+import { forwardRef, useState, useRef, type FormEvent, type HTMLAttributes } from 'react';
 import { Button } from './Button';
+import { trackFormStart, trackFormSubmit, trackFormError, trackQuoteRequest } from '@/lib/analytics';
 
 export interface ContactFormProps extends Omit<
   HTMLAttributes<HTMLFormElement>,
@@ -93,6 +94,7 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
     const [touched, setTouched] = useState<Record<string, boolean>>({});
     const [status, setStatus] = useState<FormStatus>('idle');
     const [errorMessage, setErrorMessage] = useState<string>('');
+    const hasTrackedFormStart = useRef(false);
 
     const endpoint = formspreeId || process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
 
@@ -172,6 +174,12 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
     ) => {
       const { name, value } = e.target;
       setFormData((prev) => ({ ...prev, [name]: value }));
+
+      // Track form start on first interaction
+      if (!hasTrackedFormStart.current) {
+        hasTrackedFormStart.current = true;
+        trackFormStart('contact_form');
+      }
 
       // Validate on change if field has been touched
       if (touched[name]) {
@@ -264,6 +272,17 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
           setFormData(initialFormData);
           setErrors({});
           setTouched({});
+          hasTrackedFormStart.current = false;
+
+          // Track successful form submission
+          trackFormSubmit('contact_form', {
+            timeline: formData.timeline,
+            contact_preferences: formData.contactPreferences.join(', '),
+          });
+
+          // Track as lead generation event
+          trackQuoteRequest('custom_sauna_quote');
+
           onSubmitSuccess?.();
         } else {
           const data = await response.json();
@@ -273,6 +292,10 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
         setStatus('error');
         const error = err instanceof Error ? err : new Error('An unexpected error occurred');
         setErrorMessage(error.message);
+
+        // Track form error
+        trackFormError('contact_form', error.message);
+
         onSubmitError?.(error);
       }
     };

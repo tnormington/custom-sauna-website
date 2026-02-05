@@ -3,6 +3,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { OptimizedImage } from './OptimizedImage';
 import { Button } from './Button';
+import { trackCtaClick } from '@/lib/analytics';
 
 export interface HeroProps extends HTMLAttributes<HTMLElement> {
   /** Main headline text */
@@ -91,7 +92,10 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
     const contentAlignClass = contentAlignStyles[contentAlign];
     const textAlignClass = textAlignStyles[textAlign];
 
-    const handleCtaClick = (cta: { href?: string; onClick?: () => void }) => {
+    const handleCtaClick = (cta: { label: string; href?: string; onClick?: () => void }, isPrimary: boolean) => {
+      // Track CTA click
+      trackCtaClick(cta.label, 'hero', cta.href);
+
       if (cta.onClick) {
         cta.onClick();
       } else if (cta.href) {
@@ -167,7 +171,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
                   <Button
                     variant="primary"
                     size="lg"
-                    onClick={() => handleCtaClick(primaryCta)}
+                    onClick={() => handleCtaClick(primaryCta, true)}
                     className="shadow-warm-lg hover:shadow-warm-xl transition-shadow"
                   >
                     {primaryCta.label}
@@ -177,7 +181,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
                   <Button
                     variant="outline"
                     size="lg"
-                    onClick={() => handleCtaClick(secondaryCta)}
+                    onClick={() => handleCtaClick(secondaryCta, false)}
                     className="border-cream-300 text-cream-100 hover:bg-cream-100/10 hover:border-cream-200"
                   >
                     {secondaryCta.label}

@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { DEFAULT_METADATA, generateLocalBusinessSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo';
+import { GoogleAnalytics, CookieConsent } from '@/components/analytics';
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -40,7 +41,11 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <JsonLd data={generateLocalBusinessSchema()} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        {children}
+        <GoogleAnalytics />
+        <CookieConsent />
+      </body>
     </html>
   );
 }
