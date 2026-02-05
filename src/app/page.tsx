@@ -1,4 +1,4 @@
-import { Footer, Header, Hero, FeaturedProjects, ContactForm } from '@/components/ui';
+import { Footer, Header, Hero, FeaturedProjects, ContactForm, HealthBenefits } from '@/components/ui';
 import { getFeaturedProjects } from '@/data/featured-projects';
 
 export default function Home() {
@@ -35,6 +35,15 @@ export default function Home() {
           galleryHref="#gallery"
           galleryLinkText="View Full Gallery"
           background="secondary"
+          padding="lg"
+        />
+
+        {/* Health Benefits Section */}
+        <HealthBenefits
+          id="health-benefits"
+          title="Transform Your Well-Being"
+          subtitle="Discover the science-backed health benefits of regular dry sauna use. From cardiovascular improvements to stress relief, our handcrafted saunas deliver authentic Finnish wellness to your home."
+          background="default"
           padding="lg"
         />
 

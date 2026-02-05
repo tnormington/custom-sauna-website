@@ -60,3 +60,10 @@ export {
 
 // Forms
 export { ContactForm, type ContactFormProps } from './ContactForm';
+
+// Health Benefits
+export {
+  HealthBenefits,
+  type HealthBenefitsProps,
+  type HealthBenefit,
+} from './HealthBenefits';
