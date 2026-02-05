@@ -1,4 +1,4 @@
-import { Footer, Header } from '@/components/ui';
+import { Footer, Header, Hero } from '@/components/ui';
 
 export default function Home() {
   return (
@@ -6,21 +6,24 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
       {/* Hero Section */}
-      <section id="home" className="section-padding bg-gradient-to-b from-cream-50 to-cream-100">
-        <div className="container-wide">
-          <h1 className="text-display-lg md:text-display-xl lg:text-display-2xl text-foreground mb-6">
-            Handcrafted <span className="gradient-text">Custom Saunas</span>
-          </h1>
-          <p className="text-body-lg text-stone-600 max-w-2xl mb-8">
-            Experience the warmth of authentic craftsmanship with our naturally sourced,
-            custom-built saunas designed for your home.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button className="btn btn-primary">Get Started</button>
-            <button className="btn btn-outline">Learn More</button>
-          </div>
-        </div>
-      </section>
+      <Hero
+        id="home"
+        headline={
+          <>
+            Handcrafted{' '}
+            <span className="bg-gradient-to-r from-cedar-400 to-ember-400 bg-clip-text text-transparent">
+              Outdoor Dry Saunas
+            </span>
+          </>
+        }
+        subtext="Experience the authentic warmth of Finnish craftsmanship. Our custom-built outdoor saunas bring the tradition of wellness to your backyard, built with naturally sourced cedar and designed to last generations."
+        primaryCta={{ label: 'Get Your Free Quote', href: '#contact' }}
+        secondaryCta={{ label: 'View Our Work', href: '#gallery' }}
+        backgroundImage="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop"
+        backgroundAlt="Beautiful outdoor wooden sauna in a natural forest setting"
+        overlayOpacity={60}
+        minHeight="large"
+      />
 
       {/* Color Palette Demo */}
       <section id="products" className="section-padding">

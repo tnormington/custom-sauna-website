@@ -2,6 +2,7 @@
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
 export { Footer, type FooterProps } from './Footer';
 export { Header, type HeaderProps, type NavItem } from './Header';
+export { Hero, type HeroProps } from './Hero';
 export {
   Card,
   CardHeader,
