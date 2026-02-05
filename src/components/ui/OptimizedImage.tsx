@@ -120,6 +120,7 @@ export const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
       blurDataURL,
       priority,
       loading,
+      alt,
       ...props
     },
     ref
@@ -161,6 +162,7 @@ export const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
     return (
       <Image
         ref={ref}
+        alt={alt}
         sizes={computedSizes}
         quality={computedQuality}
         priority={priority ?? loadingConfig.priority}

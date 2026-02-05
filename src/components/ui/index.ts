@@ -36,9 +36,27 @@ export {
 export { OptimizedImage, type OptimizedImageProps } from './OptimizedImage';
 
 // Gallery Components
-export { Gallery, type GalleryProps, type GalleryItem, type GalleryColumns, type GalleryGap, type GalleryAspectRatio } from './Gallery';
+export {
+  Gallery,
+  type GalleryProps,
+  type GalleryItem,
+  type GalleryColumns,
+  type GalleryGap,
+  type GalleryAspectRatio,
+} from './Gallery';
 export { GalleryImage, type GalleryImageProps } from './GalleryImage';
-export { GalleryModal, type GalleryModalProps, type GalleryImage as GalleryImageType } from './GalleryModal';
+export {
+  GalleryModal,
+  type GalleryModalProps,
+  type GalleryImage as GalleryImageType,
+} from './GalleryModal';
 
 // Featured Projects
-export { FeaturedProjects, type FeaturedProjectsProps, type FeaturedProject } from './FeaturedProjects';
+export {
+  FeaturedProjects,
+  type FeaturedProjectsProps,
+  type FeaturedProject,
+} from './FeaturedProjects';
+
+// Forms
+export { ContactForm, type ContactFormProps } from './ContactForm';

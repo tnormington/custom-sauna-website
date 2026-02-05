@@ -2,7 +2,7 @@
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { OptimizedImage } from './OptimizedImage';
-import { Button, type ButtonProps } from './Button';
+import { Button } from './Button';
 
 export interface HeroProps extends HTMLAttributes<HTMLElement> {
   /** Main headline text */
@@ -132,9 +132,9 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           style={{
             background: `linear-gradient(
               to bottom,
-              rgba(47, 31, 26, ${overlayOpacity / 100 * 0.95}) 0%,
-              rgba(47, 31, 26, ${overlayOpacity / 100 * 0.7}) 40%,
-              rgba(47, 31, 26, ${overlayOpacity / 100 * 0.85}) 100%
+              rgba(47, 31, 26, ${(overlayOpacity / 100) * 0.95}) 0%,
+              rgba(47, 31, 26, ${(overlayOpacity / 100) * 0.7}) 40%,
+              rgba(47, 31, 26, ${(overlayOpacity / 100) * 0.85}) 100%
             )`,
           }}
         />
