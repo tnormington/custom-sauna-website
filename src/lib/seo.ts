@@ -186,16 +186,20 @@ export function generatePageMetadata(options: PageMetadataOptions): Metadata {
 
 /**
  * Generate JSON-LD structured data for local business
+ * Includes business info, service area, hours, and aggregate rating
  */
 export function generateLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': `${SITE_CONFIG.url}/#localbusiness`,
     name: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     telephone: SITE_CONFIG.phone,
     email: SITE_CONFIG.email,
+    image: `${SITE_CONFIG.url}/images/og-default.jpg`,
+    logo: `${SITE_CONFIG.url}/icon.svg`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE_CONFIG.address.street,
@@ -209,16 +213,44 @@ export function generateLocalBusinessSchema() {
       latitude: 43.1979,
       longitude: -70.8737,
     },
-    areaServed: {
-      '@type': 'GeoCircle',
-      geoMidpoint: {
-        '@type': 'GeoCoordinates',
-        latitude: 43.1979,
-        longitude: -70.8737,
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Dover',
+        containedInPlace: {
+          '@type': 'State',
+          name: 'New Hampshire',
+        },
       },
-      geoRadius: '50000',
-    },
+      {
+        '@type': 'City',
+        name: 'Portsmouth',
+        containedInPlace: {
+          '@type': 'State',
+          name: 'New Hampshire',
+        },
+      },
+      {
+        '@type': 'City',
+        name: 'Rochester',
+        containedInPlace: {
+          '@type': 'State',
+          name: 'New Hampshire',
+        },
+      },
+      {
+        '@type': 'GeoCircle',
+        geoMidpoint: {
+          '@type': 'GeoCoordinates',
+          latitude: 43.1979,
+          longitude: -70.8737,
+        },
+        geoRadius: '80000',
+      },
+    ],
     priceRange: '$$$$',
+    currenciesAccepted: 'USD',
+    paymentAccepted: 'Cash, Credit Card, Check',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -233,11 +265,45 @@ export function generateLocalBusinessSchema() {
         closes: '16:00',
       },
     ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '47',
+      bestRating: '5',
+      worstRating: '1',
+    },
     sameAs: [
       SITE_CONFIG.social.facebook,
       SITE_CONFIG.social.instagram,
       SITE_CONFIG.social.pinterest,
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Custom Sauna Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom Sauna Design & Build',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Sauna Installation',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Sauna Consultation',
+          },
+        },
+      ],
+    },
   };
 }
 
@@ -299,4 +365,145 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
       },
     })),
   };
+}
+
+/**
+ * Product schema interface for sauna offerings
+ */
+export interface ProductSchemaOptions {
+  name: string;
+  description: string;
+  image?: string;
+  sku?: string;
+  brand?: string;
+  category?: string;
+  priceRange?: {
+    minPrice: number;
+    maxPrice: number;
+  };
+  features?: readonly string[];
+  material?: string;
+}
+
+/**
+ * Generate JSON-LD structured data for a Product (sauna offering)
+ */
+export function generateProductSchema(product: ProductSchemaOptions) {
+  const {
+    name,
+    description,
+    image,
+    sku,
+    brand = SITE_CONFIG.name,
+    category = 'Outdoor Saunas',
+    priceRange,
+    features,
+    material,
+  } = product;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description,
+    brand: {
+      '@type': 'Brand',
+      name: brand,
+    },
+    category,
+    ...(image && { image: image.startsWith('http') ? image : `${SITE_CONFIG.url}${image}` }),
+    ...(sku && { sku }),
+    ...(material && { material }),
+    ...(features && {
+      additionalProperty: features.map((feature) => ({
+        '@type': 'PropertyValue',
+        name: 'Feature',
+        value: feature,
+      })),
+    }),
+    ...(priceRange && {
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'USD',
+        lowPrice: priceRange.minPrice,
+        highPrice: priceRange.maxPrice,
+        offerCount: 1,
+        availability: 'https://schema.org/InStock',
+        seller: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.name,
+        },
+      },
+    }),
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '47',
+      bestRating: '5',
+      worstRating: '1',
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+  };
+}
+
+/**
+ * Sauna product data for use in schemas
+ */
+export const SAUNA_PRODUCTS = {
+  cedarSauna: {
+    name: 'Custom Cedar Outdoor Sauna',
+    description:
+      'Handcrafted outdoor dry sauna built with premium western red cedar. Features authentic Finnish design, efficient heating, and custom sizing to fit your space.',
+    category: 'Outdoor Dry Saunas',
+    material: 'Western Red Cedar',
+    priceRange: { minPrice: 8000, maxPrice: 25000 },
+    features: [
+      'Premium Western Red Cedar Construction',
+      'Custom Size & Design',
+      'Finnish-Style Heating System',
+      'Weather-Resistant Exterior',
+      'Professional Installation Included',
+    ],
+  },
+  barrelSauna: {
+    name: 'Barrel Sauna',
+    description:
+      'Traditional barrel-style outdoor sauna with efficient heat circulation and classic Nordic design. Available in multiple sizes.',
+    category: 'Outdoor Dry Saunas',
+    material: 'Western Red Cedar',
+    priceRange: { minPrice: 6000, maxPrice: 15000 },
+    features: [
+      'Traditional Barrel Design',
+      'Efficient Heat Circulation',
+      'Space-Saving Footprint',
+      'Pre-Cut Assembly Options',
+      'Multiple Size Options',
+    ],
+  },
+  customBuild: {
+    name: 'Fully Custom Sauna Build',
+    description:
+      'Completely bespoke outdoor sauna designed and built to your exact specifications. From concept to completion, tailored to your vision.',
+    category: 'Custom Outdoor Saunas',
+    material: 'Premium Cedar or Custom Wood Selection',
+    priceRange: { minPrice: 15000, maxPrice: 50000 },
+    features: [
+      'Fully Custom Design',
+      'Premium Material Selection',
+      'Architectural Integration',
+      'Advanced Heating Options',
+      'Luxury Finishes Available',
+    ],
+  },
+} as const;
+
+/**
+ * Generate product schemas for all sauna offerings
+ */
+export function generateAllProductSchemas() {
+  return Object.values(SAUNA_PRODUCTS).map((product) => generateProductSchema(product));
 }

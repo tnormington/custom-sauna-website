@@ -1,6 +1,6 @@
 import { Footer, Header, ContactForm, Section } from '@/components/ui';
-import { generatePageMetadata, generateBreadcrumbSchema } from '@/lib/seo';
-import { JsonLd } from '@/components/seo';
+import { generatePageMetadata, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
+import { JsonLdMultiple } from '@/components/seo';
 
 export const metadata = generatePageMetadata({
   title: 'Contact Us',
@@ -131,15 +131,41 @@ const ContactInfoItem = ({ icon, title, children }: ContactInfoItemProps) => (
   </div>
 );
 
+// Contact page FAQs
+const CONTACT_FAQS = [
+  {
+    question: 'How do I get a quote for a custom sauna?',
+    answer:
+      'Simply fill out our contact form, call us at (603) 555-0123, or email info@customsauna.com. We offer free consultations where we discuss your vision, assess your space, and provide a detailed quote.',
+  },
+  {
+    question: 'Do you offer free consultations?',
+    answer:
+      'Yes! We provide free initial consultations for all potential projects. This includes a discussion of your needs, site assessment, and preliminary design ideas.',
+  },
+  {
+    question: 'What is your service area?',
+    answer:
+      'We serve Dover, NH and the greater Seacoast region, including Portsmouth, Rochester, Durham, Exeter, Hampton, and surrounding communities. We also serve parts of southern Maine including Kittery, York, and Ogunquit.',
+  },
+  {
+    question: 'What are your business hours?',
+    answer:
+      'We are open Monday through Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 4:00 PM. We are closed on Sundays.',
+  },
+];
+
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Home', url: '/' },
   { name: 'Contact', url: '/contact' },
 ]);
 
+const faqSchema = generateFAQSchema(CONTACT_FAQS);
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLdMultiple data={[breadcrumbSchema, faqSchema]} />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

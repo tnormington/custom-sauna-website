@@ -8,8 +8,12 @@ import {
   MaterialsShowcase,
 } from '@/components/ui';
 import { getFeaturedProjects } from '@/data/featured-projects';
-import { generateServiceSchema } from '@/lib/seo';
-import { JsonLd } from '@/components/seo';
+import {
+  generateServiceSchema,
+  generateFAQSchema,
+  generateAllProductSchemas,
+} from '@/lib/seo';
+import { JsonLdMultiple } from '@/components/seo';
 
 // Generate service schema for the home page
 const serviceSchema = generateServiceSchema({
@@ -20,10 +24,37 @@ const serviceSchema = generateServiceSchema({
     'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop',
 });
 
+// Home page FAQs
+const HOME_FAQS = [
+  {
+    question: 'What type of saunas do you build?',
+    answer:
+      'We specialize in custom outdoor dry saunas, including traditional Finnish-style saunas, barrel saunas, and fully custom designs. All our saunas are handcrafted using premium western red cedar.',
+  },
+  {
+    question: 'How much does a custom sauna cost?',
+    answer:
+      'Our custom saunas typically range from $8,000 to $50,000 depending on size, design complexity, and features. We offer free consultations to provide accurate quotes based on your specific requirements.',
+  },
+  {
+    question: 'What areas do you serve?',
+    answer:
+      'We proudly serve Dover, NH and the entire Seacoast region, including Portsmouth, Rochester, Exeter, Hampton, and surrounding communities in New Hampshire and southern Maine.',
+  },
+  {
+    question: 'How long does it take to build a custom sauna?',
+    answer:
+      'Most projects take 4-8 weeks from initial consultation to completion. This includes design, material sourcing, construction, and professional installation.',
+  },
+];
+
+const faqSchema = generateFAQSchema(HOME_FAQS);
+const productSchemas = generateAllProductSchemas();
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <JsonLd data={serviceSchema} />
+      <JsonLdMultiple data={[serviceSchema, faqSchema, ...productSchemas]} />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
