@@ -1,13 +1,16 @@
-import { Metadata } from 'next';
 import Image from 'next/image';
 import { Footer, Header, Section } from '@/components/ui';
 import { ProcessSteps } from '@/components/ui/ProcessSteps';
+import { generatePageMetadata, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
+import { JsonLdMultiple } from '@/components/seo';
 
-export const metadata: Metadata = {
-  title: 'Our Process | Custom Sauna',
+export const metadata = generatePageMetadata({
+  title: 'Our Process',
   description:
     'Learn about our three-step process for building your custom sauna: Meet & Discuss, Design Loops, and Finalize & Build. From consultation to completion.',
-};
+  path: '/process',
+  keywords: ['sauna process', 'custom build', 'sauna construction', 'design process'],
+});
 
 // Timeline milestones with typical durations
 const TIMELINE_MILESTONES = [
@@ -87,9 +90,17 @@ const CheckIcon = () => (
   </svg>
 );
 
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Home', url: '/' },
+  { name: 'Our Process', url: '/process' },
+]);
+
+const faqSchema = generateFAQSchema(PROCESS_FAQS);
+
 export default function ProcessPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <JsonLdMultiple data={[breadcrumbSchema, faqSchema]} />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

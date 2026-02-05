@@ -8,10 +8,22 @@ import {
   MaterialsShowcase,
 } from '@/components/ui';
 import { getFeaturedProjects } from '@/data/featured-projects';
+import { generateServiceSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/seo';
+
+// Generate service schema for the home page
+const serviceSchema = generateServiceSchema({
+  name: 'Custom Outdoor Sauna Construction',
+  description:
+    'Professional custom outdoor dry sauna design, construction, and installation services. Handcrafted with premium western red cedar for authentic Finnish sauna experience.',
+  image:
+    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop',
+});
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <JsonLd data={serviceSchema} />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

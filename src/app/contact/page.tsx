@@ -1,11 +1,14 @@
-import { Metadata } from 'next';
 import { Footer, Header, ContactForm, Section } from '@/components/ui';
+import { generatePageMetadata, generateBreadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/seo';
 
-export const metadata: Metadata = {
-  title: 'Contact Us | Custom Sauna',
+export const metadata = generatePageMetadata({
+  title: 'Contact Us',
   description:
-    'Get in touch with Custom Sauna Co. for your custom sauna project. Serving Dover, NH and the Seacoast region.',
-};
+    'Get in touch with Custom Sauna Co. for your custom sauna project. Free consultations and personalized quotes. Serving Dover, NH and the Seacoast region.',
+  path: '/contact',
+  keywords: ['contact', 'quote', 'consultation', 'sauna quote', 'free estimate'],
+});
 
 // Contact information constants
 const CONTACT_INFO = {
@@ -128,9 +131,15 @@ const ContactInfoItem = ({ icon, title, children }: ContactInfoItemProps) => (
   </div>
 );
 
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Home', url: '/' },
+  { name: 'Contact', url: '/contact' },
+]);
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <JsonLd data={breadcrumbSchema} />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
