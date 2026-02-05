@@ -11,17 +11,8 @@ export {
   type CardContentProps,
   type CardFooterProps,
 } from './Card';
-export {
-  Container,
-  type ContainerProps,
-  type ContainerSize,
-} from './Container';
-export {
-  Section,
-  type SectionProps,
-  type SectionPadding,
-  type SectionBackground,
-} from './Section';
+export { Container, type ContainerProps, type ContainerSize } from './Container';
+export { Section, type SectionProps, type SectionPadding, type SectionBackground } from './Section';
 export {
   Heading,
   type HeadingProps,
@@ -37,3 +28,6 @@ export {
   type TextWeight,
   type TextElement,
 } from './Text';
+
+// Image Components
+export { OptimizedImage, type OptimizedImageProps } from './OptimizedImage';
