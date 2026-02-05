@@ -18,7 +18,7 @@ export default function Home() {
             </>
           }
           subtext="Experience the authentic warmth of Finnish craftsmanship. Our custom-built outdoor saunas bring the tradition of wellness to your backyard, built with naturally sourced cedar and designed to last generations."
-          primaryCta={{ label: 'Get Your Free Quote', href: '#contact' }}
+          primaryCta={{ label: 'Get Your Free Quote', href: '/contact' }}
           secondaryCta={{ label: 'View Our Work', href: '#gallery' }}
           backgroundImage="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop"
           backgroundAlt="Beautiful outdoor wooden sauna in a natural forest setting"

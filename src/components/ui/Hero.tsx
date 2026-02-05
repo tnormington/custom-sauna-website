@@ -95,12 +95,16 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
       if (cta.onClick) {
         cta.onClick();
       } else if (cta.href) {
-        const element = document.querySelector(cta.href);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.location.href = cta.href;
+        // Handle hash-only links for in-page scrolling
+        if (cta.href.startsWith('#')) {
+          const element = document.querySelector(cta.href);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
         }
+        // Handle regular navigation (including absolute paths and external URLs)
+        window.location.href = cta.href;
       }
     };
 

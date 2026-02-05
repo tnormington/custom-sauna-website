@@ -24,11 +24,11 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
 }
 
 const defaultNavItems: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'Products', href: '#products' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Gallery', href: '/#gallery' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 // SVG Icons
@@ -147,15 +147,38 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
     }, [navItems]);
 
     // Handle smooth scroll navigation
-    const handleNavClick = useCallback(
-      (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        if (href.startsWith('#')) {
+    const handleNavClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      // Handle pure hash links for in-page scrolling
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.slice(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          const headerHeight = 80; // Approximate header height
+          const targetPosition =
+            targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth',
+          });
+
+          setActiveSection(href);
+        }
+      }
+      // Handle links with hash on same page (e.g., /#products when already on /)
+      else if (href.includes('#') && typeof window !== 'undefined') {
+        const [path, hash] = href.split('#');
+        const currentPath = window.location.pathname;
+
+        // If we're on the same page, scroll to the section
+        if (path === currentPath || (path === '/' && currentPath === '/')) {
           e.preventDefault();
-          const targetId = href.slice(1);
-          const targetElement = document.getElementById(targetId);
+          const targetElement = document.getElementById(hash);
 
           if (targetElement) {
-            const headerHeight = 80; // Approximate header height
+            const headerHeight = 80;
             const targetPosition =
               targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
 
@@ -164,13 +187,13 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               behavior: 'smooth',
             });
 
-            setActiveSection(href);
+            setActiveSection(`#${hash}`);
           }
         }
-        setIsMenuOpen(false);
-      },
-      []
-    );
+        // Otherwise, let the browser handle navigation
+      }
+      setIsMenuOpen(false);
+    }, []);
 
     // Close menu on escape key
     useEffect(() => {
@@ -208,18 +231,14 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
             <div className="flex items-center justify-between h-16 md:h-20">
               {/* Brand/Logo */}
               <a
-                href="#home"
-                onClick={(e) => handleNavClick(e, '#home')}
+                href="/"
                 className="flex items-center gap-2 font-display text-xl md:text-2xl font-semibold text-walnut-900 hover:text-cedar-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cedar-400 focus-visible:ring-offset-2 rounded"
               >
                 <span className="gradient-text">{brandName}</span>
               </a>
 
               {/* Desktop Navigation */}
-              <nav
-                className="hidden lg:flex items-center gap-1"
-                aria-label="Main navigation"
-              >
+              <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
                 {navItems.map((item) => (
                   <a
                     key={item.href}
@@ -294,9 +313,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
           <div className="flex flex-col h-full">
             {/* Mobile Menu Header */}
             <div className="flex items-center justify-between p-4 border-b border-walnut-200">
-              <span className="font-display text-xl font-semibold gradient-text">
-                {brandName}
-              </span>
+              <span className="font-display text-xl font-semibold gradient-text">{brandName}</span>
               <button
                 type="button"
                 className="p-2 rounded-lg text-stone-600 hover:text-cedar-600 hover:bg-stone-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cedar-400 focus-visible:ring-offset-2"

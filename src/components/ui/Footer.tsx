@@ -135,11 +135,11 @@ const PinterestIcon = () => (
 );
 
 const navigationLinks = [
-  { href: '#', label: 'Home' },
-  { href: '#products', label: 'Products' },
-  { href: '#gallery', label: 'Gallery' },
-  { href: '#about', label: 'About Us' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/#products', label: 'Products' },
+  { href: '/#gallery', label: 'Gallery' },
+  { href: '/#about', label: 'About Us' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const serviceLinks = [
@@ -201,13 +201,10 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Company Info & Contact */}
             <div className="space-y-4">
-              <h2 className="font-display text-xl font-semibold text-cream-50">
-                {companyName}
-              </h2>
+              <h2 className="font-display text-xl font-semibold text-cream-50">{companyName}</h2>
               <p className="text-stone-400 text-sm leading-relaxed">
-                Handcrafted custom saunas designed with natural materials and
-                built to last. Serving the Seacoast region with quality
-                craftsmanship.
+                Handcrafted custom saunas designed with natural materials and built to last. Serving
+                the Seacoast region with quality craftsmanship.
               </p>
               <address className="not-italic space-y-3 text-sm">
                 <a
@@ -241,9 +238,7 @@ export const Footer = forwardRef<HTMLElement, FooterProps>(
 
             {/* Quick Navigation */}
             <nav aria-label="Footer navigation">
-              <h3 className="font-display text-lg font-semibold text-cream-50 mb-4">
-                Quick Links
-              </h3>
+              <h3 className="font-display text-lg font-semibold text-cream-50 mb-4">Quick Links</h3>
               <ul className="space-y-2">
                 {navigationLinks.map((link) => (
                   <li key={link.label}>

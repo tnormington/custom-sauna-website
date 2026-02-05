@@ -3,8 +3,10 @@
 import { forwardRef, useState, type FormEvent, type HTMLAttributes } from 'react';
 import { Button } from './Button';
 
-export interface ContactFormProps
-  extends Omit<HTMLAttributes<HTMLFormElement>, 'onSubmit' | 'onError'> {
+export interface ContactFormProps extends Omit<
+  HTMLAttributes<HTMLFormElement>,
+  'onSubmit' | 'onError'
+> {
   /** Formspree form endpoint ID */
   formspreeId?: string;
   /** Callback fired on successful submission */
@@ -356,7 +358,10 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
               htmlFor="contact-name"
               className="block text-sm font-medium text-walnut-700 mb-1.5"
             >
-              Name <span className="text-red-500" aria-hidden="true">*</span>
+              Name{' '}
+              <span className="text-red-500" aria-hidden="true">
+                *
+              </span>
               <span className="sr-only">(required)</span>
             </label>
             <input
@@ -388,7 +393,10 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
               htmlFor="contact-email"
               className="block text-sm font-medium text-walnut-700 mb-1.5"
             >
-              Email <span className="text-red-500" aria-hidden="true">*</span>
+              Email{' '}
+              <span className="text-red-500" aria-hidden="true">
+                *
+              </span>
               <span className="sr-only">(required)</span>
             </label>
             <input
@@ -449,7 +457,10 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
               htmlFor="contact-projectDetails"
               className="block text-sm font-medium text-walnut-700 mb-1.5"
             >
-              Project Details <span className="text-red-500" aria-hidden="true">*</span>
+              Project Details{' '}
+              <span className="text-red-500" aria-hidden="true">
+                *
+              </span>
               <span className="sr-only">(required)</span>
             </label>
             <textarea
@@ -491,7 +502,10 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
               htmlFor="contact-timeline"
               className="block text-sm font-medium text-walnut-700 mb-1.5"
             >
-              Project Timeline <span className="text-red-500" aria-hidden="true">*</span>
+              Project Timeline{' '}
+              <span className="text-red-500" aria-hidden="true">
+                *
+              </span>
               <span className="sr-only">(required)</span>
             </label>
             <select
@@ -524,7 +538,9 @@ export const ContactForm = forwardRef<HTMLFormElement, ContactFormProps>(
           <fieldset>
             <legend className="block text-sm font-medium text-walnut-700 mb-2">
               Preferred Contact Method{' '}
-              <span className="text-red-500" aria-hidden="true">*</span>
+              <span className="text-red-500" aria-hidden="true">
+                *
+              </span>
               <span className="sr-only">(required, select at least one)</span>
             </legend>
             <div
