@@ -75,12 +75,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       .join(' ');
 
     return (
-      <button
-        ref={ref}
-        disabled={disabled || isLoading}
-        className={combinedClassName}
-        {...props}
-      >
+      <button ref={ref} disabled={disabled || isLoading} className={combinedClassName} {...props}>
         {isLoading ? (
           <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
         ) : (

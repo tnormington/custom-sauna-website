@@ -2,7 +2,12 @@
 
 import { forwardRef, useState, useRef, type FormEvent, type HTMLAttributes } from 'react';
 import { Button } from './Button';
-import { trackFormStart, trackFormSubmit, trackFormError, trackQuoteRequest } from '@/lib/analytics';
+import {
+  trackFormStart,
+  trackFormSubmit,
+  trackFormError,
+  trackQuoteRequest,
+} from '@/lib/analytics';
 
 export interface ContactFormProps extends Omit<
   HTMLAttributes<HTMLFormElement>,

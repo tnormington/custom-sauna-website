@@ -68,22 +68,13 @@ export function CookieConsent() {
           <div className="flex flex-col md:flex-row md:items-center gap-4">
             {/* Content */}
             <div className="flex-1">
-              <h2
-                id="cookie-consent-title"
-                className="text-lg font-semibold mb-1"
-              >
+              <h2 id="cookie-consent-title" className="text-lg font-semibold mb-1">
                 We value your privacy
               </h2>
-              <p
-                id="cookie-consent-description"
-                className="text-sm text-cream-200"
-              >
-                We use cookies to enhance your browsing experience and analyze our traffic.
-                By clicking &quot;Accept&quot;, you consent to our use of cookies.{' '}
-                <a
-                  href="/privacy"
-                  className="underline hover:text-cedar-300 transition-colors"
-                >
+              <p id="cookie-consent-description" className="text-sm text-cream-200">
+                We use cookies to enhance your browsing experience and analyze our traffic. By
+                clicking &quot;Accept&quot;, you consent to our use of cookies.{' '}
+                <a href="/privacy" className="underline hover:text-cedar-300 transition-colors">
                   Learn more
                 </a>
               </p>

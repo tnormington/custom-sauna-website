@@ -8,11 +8,7 @@ import {
   MaterialsShowcase,
 } from '@/components/ui';
 import { getFeaturedProjects } from '@/data/featured-projects';
-import {
-  generateServiceSchema,
-  generateFAQSchema,
-  generateAllProductSchemas,
-} from '@/lib/seo';
+import { generateServiceSchema, generateFAQSchema, generateAllProductSchemas } from '@/lib/seo';
 import { JsonLdMultiple } from '@/components/seo';
 
 // Generate service schema for the home page

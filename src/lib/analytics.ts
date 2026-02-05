@@ -22,11 +22,7 @@ export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
  * Checks if Google Analytics is available and consent has been given
  */
 export function isAnalyticsEnabled(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.gtag === 'function' &&
-    !!GA_MEASUREMENT_ID
-  );
+  return typeof window !== 'undefined' && typeof window.gtag === 'function' && !!GA_MEASUREMENT_ID;
 }
 
 /**
@@ -48,10 +44,7 @@ export function trackPageview(url: string, title?: string): void {
  * @param eventName - Name of the event
  * @param eventParams - Additional event parameters
  */
-export function trackEvent(
-  eventName: string,
-  eventParams?: Record<string, unknown>
-): void {
+export function trackEvent(eventName: string, eventParams?: Record<string, unknown>): void {
   if (!isAnalyticsEnabled()) return;
 
   window.gtag('event', eventName, eventParams);
@@ -111,11 +104,7 @@ export function trackFormError(formName: string, errorMessage: string): void {
  * @param ctaLocation - Where the CTA is located (e.g., 'hero', 'header', 'footer')
  * @param ctaDestination - Optional destination URL or action
  */
-export function trackCtaClick(
-  ctaName: string,
-  ctaLocation: string,
-  ctaDestination?: string
-): void {
+export function trackCtaClick(ctaName: string, ctaLocation: string, ctaDestination?: string): void {
   trackEvent('cta_click', {
     cta_name: ctaName,
     cta_location: ctaLocation,
@@ -152,10 +141,7 @@ export function trackNavigationClick(
  * @param quoteType - Type of quote requested
  * @param value - Optional estimated value
  */
-export function trackQuoteRequest(
-  quoteType: string,
-  value?: number
-): void {
+export function trackQuoteRequest(quoteType: string, value?: number): void {
   trackEvent('generate_lead', {
     currency: 'USD',
     value: value ?? 0,

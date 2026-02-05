@@ -51,14 +51,7 @@ const paddingStyles: Record<string, string> = {
  */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   (
-    {
-      variant = 'default',
-      hoverable = false,
-      padding = 'md',
-      className = '',
-      children,
-      ...props
-    },
+    { variant = 'default', hoverable = false, padding = 'md', className = '', children, ...props },
     ref
   ) => {
     const variantClass = variantStyles[variant];
@@ -85,11 +78,7 @@ Card.displayName = 'Card';
 export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={`mb-4 ${className}`}
-        {...props}
-      >
+      <div ref={ref} className={`mb-4 ${className}`} {...props}>
         {children}
       </div>
     );
@@ -119,11 +108,7 @@ CardContent.displayName = 'CardContent';
 export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={`mt-4 pt-4 border-t border-border ${className}`}
-        {...props}
-      >
+      <div ref={ref} className={`mt-4 pt-4 border-t border-border ${className}`} {...props}>
         {children}
       </div>
     );

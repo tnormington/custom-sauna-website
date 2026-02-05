@@ -9,6 +9,8 @@ export type SectionBackground =
   | 'accent'
   | 'muted';
 
+export type SectionElement = 'section' | 'div' | 'article' | 'aside' | 'header' | 'footer';
+
 export interface SectionProps extends HTMLAttributes<HTMLElement> {
   /** Vertical padding size */
   padding?: SectionPadding;
@@ -17,7 +19,7 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   /** Whether to include container inside */
   containerSize?: 'narrow' | 'default' | 'wide' | 'full' | 'none';
   /** HTML element to render */
-  as?: 'section' | 'div' | 'article' | 'aside' | 'header' | 'footer';
+  as?: SectionElement;
 }
 
 const paddingStyles: Record<SectionPadding, string> = {
@@ -73,19 +75,13 @@ export const Section = forwardRef<HTMLElement, SectionProps>(
     const paddingClass = paddingStyles[padding];
     const backgroundClass = backgroundStyles[background];
 
-    const sectionClassName = [paddingClass, backgroundClass, className]
-      .filter(Boolean)
-      .join(' ');
+    const sectionClassName = [paddingClass, backgroundClass, className].filter(Boolean).join(' ');
 
     const containerClass = containerStyles[containerSize];
 
     return (
-      <Component ref={ref} className={sectionClassName} {...props}>
-        {containerSize !== 'none' ? (
-          <div className={containerClass}>{children}</div>
-        ) : (
-          children
-        )}
+      <Component ref={ref as React.Ref<HTMLDivElement>} className={sectionClassName} {...props}>
+        {containerSize !== 'none' ? <div className={containerClass}>{children}</div> : children}
       </Component>
     );
   }
