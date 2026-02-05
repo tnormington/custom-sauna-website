@@ -67,3 +67,11 @@ export {
   type HealthBenefitsProps,
   type HealthBenefit,
 } from './HealthBenefits';
+
+// Materials Showcase
+export {
+  MaterialsShowcase,
+  type MaterialsShowcaseProps,
+  type Material,
+  type MaterialFeature,
+} from './MaterialsShowcase';

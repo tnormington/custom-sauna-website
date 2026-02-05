@@ -1,4 +1,12 @@
-import { Footer, Header, Hero, FeaturedProjects, ContactForm, HealthBenefits } from '@/components/ui';
+import {
+  Footer,
+  Header,
+  Hero,
+  FeaturedProjects,
+  ContactForm,
+  HealthBenefits,
+  MaterialsShowcase,
+} from '@/components/ui';
 import { getFeaturedProjects } from '@/data/featured-projects';
 
 export default function Home() {
@@ -44,6 +52,15 @@ export default function Home() {
           title="Transform Your Well-Being"
           subtitle="Discover the science-backed health benefits of regular dry sauna use. From cardiovascular improvements to stress relief, our handcrafted saunas deliver authentic Finnish wellness to your home."
           background="default"
+          padding="lg"
+        />
+
+        {/* Materials Showcase Section */}
+        <MaterialsShowcase
+          id="materials"
+          title="Premium Materials & Craftsmanship"
+          subtitle="We source only the finest materials for your custom sauna. Each component is carefully selected for quality, durability, and the authentic sauna experience you deserve."
+          background="secondary"
           padding="lg"
         />
 
