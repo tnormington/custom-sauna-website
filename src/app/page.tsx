@@ -1,4 +1,5 @@
-import { Footer, Header, Hero } from '@/components/ui';
+import { Footer, Header, Hero, FeaturedProjects } from '@/components/ui';
+import { getFeaturedProjects } from '@/data/featured-projects';
 
 export default function Home() {
   return (
@@ -23,6 +24,18 @@ export default function Home() {
         backgroundAlt="Beautiful outdoor wooden sauna in a natural forest setting"
         overlayOpacity={60}
         minHeight="large"
+      />
+
+      {/* Featured Projects Section */}
+      <FeaturedProjects
+        id="featured-projects"
+        title="Our Finest Builds"
+        subtitle="Explore a selection of our handcrafted saunas, each designed with precision and built to last generations."
+        projects={getFeaturedProjects(6)}
+        galleryHref="#gallery"
+        galleryLinkText="View Full Gallery"
+        background="secondary"
+        padding="lg"
       />
 
       {/* Color Palette Demo */}

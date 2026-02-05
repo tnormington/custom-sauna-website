@@ -39,3 +39,6 @@ export { OptimizedImage, type OptimizedImageProps } from './OptimizedImage';
 export { Gallery, type GalleryProps, type GalleryItem, type GalleryColumns, type GalleryGap, type GalleryAspectRatio } from './Gallery';
 export { GalleryImage, type GalleryImageProps } from './GalleryImage';
 export { GalleryModal, type GalleryModalProps, type GalleryImage as GalleryImageType } from './GalleryModal';
+
+// Featured Projects
+export { FeaturedProjects, type FeaturedProjectsProps, type FeaturedProject } from './FeaturedProjects';
