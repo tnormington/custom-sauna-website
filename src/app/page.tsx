@@ -1,11 +1,12 @@
-import { Footer } from '@/components/ui';
+import { Footer, Header } from '@/components/ui';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Header />
       <main className="flex-grow">
       {/* Hero Section */}
-      <section className="section-padding bg-gradient-to-b from-cream-50 to-cream-100">
+      <section id="home" className="section-padding bg-gradient-to-b from-cream-50 to-cream-100">
         <div className="container-wide">
           <h1 className="text-display-lg md:text-display-xl lg:text-display-2xl text-foreground mb-6">
             Handcrafted <span className="gradient-text">Custom Saunas</span>
@@ -22,7 +23,7 @@ export default function Home() {
       </section>
 
       {/* Color Palette Demo */}
-      <section className="section-padding">
+      <section id="products" className="section-padding">
         <div className="container-wide">
           <h2 className="text-display-sm mb-8">Design System Colors</h2>
 
@@ -113,7 +114,7 @@ export default function Home() {
       </section>
 
       {/* Typography Demo */}
-      <section className="section-padding bg-cream-100">
+      <section id="gallery" className="section-padding bg-cream-100">
         <div className="container-wide">
           <h2 className="text-display-sm mb-8">Typography Scale</h2>
           <div className="space-y-4">
@@ -132,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* Components Demo */}
-      <section className="section-padding">
+      <section id="about" className="section-padding">
         <div className="container-wide">
           <h2 className="text-display-sm mb-8">Components</h2>
 
@@ -223,6 +224,23 @@ export default function Home() {
               <div className="w-24 h-24 bg-ember-500 rounded-xl animate-scale-in flex items-center justify-center text-cream-50 text-body-xs">
                 Scale In
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="section-padding bg-gradient-to-b from-cream-100 to-walnut-100">
+        <div className="container-wide">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="text-display-md mb-4">Get Your Custom Quote</h2>
+            <p className="text-body-lg text-stone-600 mb-8">
+              Ready to experience the warmth of a handcrafted sauna? Contact us today
+              for a free consultation and personalized quote.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <button className="btn btn-primary">Request Quote</button>
+              <button className="btn btn-outline">Call Us</button>
             </div>
           </div>
         </div>
