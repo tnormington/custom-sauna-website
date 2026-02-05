@@ -92,7 +92,10 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
     const contentAlignClass = contentAlignStyles[contentAlign];
     const textAlignClass = textAlignStyles[textAlign];
 
-    const handleCtaClick = (cta: { label: string; href?: string; onClick?: () => void }, isPrimary: boolean) => {
+    const handleCtaClick = (
+      cta: { label: string; href?: string; onClick?: () => void },
+      _isPrimary: boolean
+    ) => {
       // Track CTA click
       trackCtaClick(cta.label, 'hero', cta.href);
 

@@ -3,7 +3,7 @@
 import Script from 'next/script';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, Suspense } from 'react';
-import { GA_MEASUREMENT_ID, trackPageview, initializeConsent, getStoredConsent } from '@/lib/analytics';
+import { GA_MEASUREMENT_ID, trackPageview, getStoredConsent } from '@/lib/analytics';
 
 /**
  * Inner component that handles pageview tracking
@@ -17,9 +17,7 @@ function PageviewTracker() {
     if (!pathname) return;
 
     // Construct full URL with search params
-    const url = searchParams?.toString()
-      ? `${pathname}?${searchParams.toString()}`
-      : pathname;
+    const url = searchParams?.toString() ? `${pathname}?${searchParams.toString()}` : pathname;
 
     trackPageview(url);
   }, [pathname, searchParams]);

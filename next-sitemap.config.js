@@ -1,6 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://customsauna.com',
+  // Use environment variable for site URL, default to GitHub Pages URL
+  siteUrl: process.env.SITE_URL || 'https://timjn.github.io/custom-sauna-website',
   generateRobotsTxt: true,
   changefreq: 'weekly',
   priority: 0.7,
