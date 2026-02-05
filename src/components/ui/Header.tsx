@@ -25,6 +25,7 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
 
 const defaultNavItems: NavItem[] = [
   { label: 'Home', href: '/' },
+  { label: 'Process', href: '/process' },
   { label: 'Products', href: '/#products' },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'About', href: '/#about' },

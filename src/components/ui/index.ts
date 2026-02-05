@@ -62,11 +62,7 @@ export {
 export { ContactForm, type ContactFormProps } from './ContactForm';
 
 // Health Benefits
-export {
-  HealthBenefits,
-  type HealthBenefitsProps,
-  type HealthBenefit,
-} from './HealthBenefits';
+export { HealthBenefits, type HealthBenefitsProps, type HealthBenefit } from './HealthBenefits';
 
 // Materials Showcase
 export {
@@ -75,3 +71,6 @@ export {
   type Material,
   type MaterialFeature,
 } from './MaterialsShowcase';
+
+// Process Steps
+export { ProcessSteps, type ProcessStepsProps, type ProcessStep } from './ProcessSteps';
