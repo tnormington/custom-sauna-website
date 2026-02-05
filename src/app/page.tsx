@@ -1,6 +1,9 @@
+import { Footer } from '@/components/ui';
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
+      <main className="flex-grow">
       {/* Hero Section */}
       <section className="section-padding bg-gradient-to-b from-cream-50 to-cream-100">
         <div className="container-wide">
@@ -27,7 +30,10 @@ export default function Home() {
           <div className="mb-8">
             <h3 className="text-xl font-semibold mb-4 text-walnut-800">Cedar (Primary)</h3>
             <div className="flex flex-wrap gap-2">
-              <div className="w-20 h-20 rounded-lg bg-cedar-50 shadow-warm-sm" title="cedar-50"></div>
+              <div
+                className="w-20 h-20 rounded-lg bg-cedar-50 shadow-warm-sm"
+                title="cedar-50"
+              ></div>
               <div className="w-20 h-20 rounded-lg bg-cedar-100" title="cedar-100"></div>
               <div className="w-20 h-20 rounded-lg bg-cedar-200" title="cedar-200"></div>
               <div className="w-20 h-20 rounded-lg bg-cedar-300" title="cedar-300"></div>
@@ -45,7 +51,10 @@ export default function Home() {
           <div className="mb-8">
             <h3 className="text-xl font-semibold mb-4 text-walnut-800">Walnut (Secondary)</h3>
             <div className="flex flex-wrap gap-2">
-              <div className="w-20 h-20 rounded-lg bg-walnut-50 shadow-warm-sm" title="walnut-50"></div>
+              <div
+                className="w-20 h-20 rounded-lg bg-walnut-50 shadow-warm-sm"
+                title="walnut-50"
+              ></div>
               <div className="w-20 h-20 rounded-lg bg-walnut-100" title="walnut-100"></div>
               <div className="w-20 h-20 rounded-lg bg-walnut-200" title="walnut-200"></div>
               <div className="w-20 h-20 rounded-lg bg-walnut-300" title="walnut-300"></div>
@@ -63,7 +72,10 @@ export default function Home() {
           <div className="mb-8">
             <h3 className="text-xl font-semibold mb-4 text-walnut-800">Ember (Accent)</h3>
             <div className="flex flex-wrap gap-2">
-              <div className="w-20 h-20 rounded-lg bg-ember-50 shadow-warm-sm" title="ember-50"></div>
+              <div
+                className="w-20 h-20 rounded-lg bg-ember-50 shadow-warm-sm"
+                title="ember-50"
+              ></div>
               <div className="w-20 h-20 rounded-lg bg-ember-100" title="ember-100"></div>
               <div className="w-20 h-20 rounded-lg bg-ember-200" title="ember-200"></div>
               <div className="w-20 h-20 rounded-lg bg-ember-300" title="ember-300"></div>
@@ -81,7 +93,10 @@ export default function Home() {
           <div className="mb-8">
             <h3 className="text-xl font-semibold mb-4 text-walnut-800">Forest (Nature)</h3>
             <div className="flex flex-wrap gap-2">
-              <div className="w-20 h-20 rounded-lg bg-forest-50 shadow-warm-sm" title="forest-50"></div>
+              <div
+                className="w-20 h-20 rounded-lg bg-forest-50 shadow-warm-sm"
+                title="forest-50"
+              ></div>
               <div className="w-20 h-20 rounded-lg bg-forest-100" title="forest-100"></div>
               <div className="w-20 h-20 rounded-lg bg-forest-200" title="forest-200"></div>
               <div className="w-20 h-20 rounded-lg bg-forest-300" title="forest-300"></div>
@@ -212,6 +227,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }

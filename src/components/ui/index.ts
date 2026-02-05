@@ -1,5 +1,6 @@
 // Atomic UI Components
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
+export { Footer, type FooterProps } from './Footer';
 export {
   Card,
   CardHeader,
